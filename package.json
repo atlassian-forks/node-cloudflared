@@ -49,13 +49,13 @@
         "typescript": "^6.0.3",
         "vitest": "^4.1.10"
     },
-    "homepage": "https://github.com/JacobLinCool/node-cloudflared#readme",
+    "homepage": "https://github.com/atlassian-forks/node-cloudflared#readme",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/JacobLinCool/node-cloudflared.git"
+        "url": "git+https://github.com/atlassian-forks/node-cloudflared.git"
     },
     "bugs": {
-        "url": "https://github.com/JacobLinCool/node-cloudflared/issues"
+        "url": "https://github.com/atlassian-forks/node-cloudflared/issues"
     },
     "packageManager": "pnpm@11.21.0"
 }
