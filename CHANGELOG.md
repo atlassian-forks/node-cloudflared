@@ -4,15 +4,15 @@
 
 ### Minor Changes
 
-- [`b19756e`](https://github.com/atlassian-forks/node-cloudflared/commit/b19756e1c7b197d42ee35e70602c6de51b49fb46) Thanks [@koterpillar](https://github.com/koterpillar)! - Remove the postinstall build and binary download. The CLI still downloads a missing binary on first use.
-  Library consumers must explicitly install the binary or supply an existing executable before using tunnel or service APIs.
-  Offline deployments must download the binary during setup. Source checkouts without lib/ need an explicit build.
+- [#44](https://github.com/JacobLinCool/node-cloudflared/pull/44) [`6d4836a`](https://github.com/JacobLinCool/node-cloudflared/commit/6d4836a4f7a4589ba1a7f0ee78cf2db3ad0152c5) Thanks [@koterpillar](https://github.com/koterpillar)! - Breaking change for consumers relying on `postinstall`. Installing the npm package no longer builds JavaScript or downloads the native executable. The CLI still downloads a missing executable on first use.
+
+  Before creating a tunnel or installing a service from the library, call `await install(bin, {})` or provide an executable with `CLOUDFLARED_BIN` or `use(path)`. Provision the executable during setup for offline or read-only runtimes. Run `pnpm build` in a source checkout before using the package.
 
 ## 0.8.0
 
 ### Minor Changes
 
-- [#2](https://github.com/atlassian-forks/node-cloudflared/pull/2) [`f09ce79`](https://github.com/atlassian-forks/node-cloudflared/commit/f09ce797c5233a088a2e439ccbb3f9fb3d707119) Thanks [@koterpillar](https://github.com/koterpillar)! - Extend `install` with minimum-version enforcement and opt-in periodic updates. Enable periodic CLI updates with `CLOUDFLARED_UPDATE_INTERVAL`. Explicit version pins are preserved, and optional update failures keep the working binary.
+- [#43](https://github.com/JacobLinCool/node-cloudflared/pull/43) [`f09ce79`](https://github.com/JacobLinCool/node-cloudflared/commit/f09ce797c5233a088a2e439ccbb3f9fb3d707119) Thanks [@koterpillar](https://github.com/koterpillar)! - Extend `install` with minimum-version enforcement and opt-in periodic updates. Set `CLOUDFLARED_UPDATE_INTERVAL` to check for updates to the package-managed binary when the CLI starts. The CLI continues to run existing binaries directly by default and honors `CLOUDFLARED_BIN` overrides. Failed optional updates keep the working binary.
 
 ## 0.7.3
 
